@@ -6,7 +6,7 @@ Path: D:\Git_Repositories\LCM_Shared\docs\Implementation.md
 Authors: Rolf, LCM_AI Engine  
 Version: 10.2.0
 Status: Reference  
-Date: 2026-10-13
+Date: 2026-12-12 20:21:32  
 
 ---
 
@@ -37,3 +37,10 @@ Invoke-Pester -Path .\tests\SharedModules.Tests.ps1
 
 The requirements specification defines the supported atom contracts; this
 document intentionally records only the current file-level implementation.
+
+## Tools (BUG-403, 2026-12-12)
+
+| Component | What it does |
+|:---|:---|
+| `tools/Invoke-ElevatedTest.ps1` | Runs Pester suites with automatic Administrator elevation handoff (in-process when elevated, else an elevated worker) and writes structured JSON evidence (`out/test_results.json`, RULE-ELEV-004). |
+| `tools/QualityGates/RepoQualityGates.psm1` | Repository-local quality gate assertions used by `Test-RepoReadiness.ps1` (template with `{{REPO_NAME}}` for new repositories), including `Assert-RepoElevationConsistency` (RULE-ELEV-003). |
