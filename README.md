@@ -4,8 +4,8 @@ Module: README.md
 Purpose: Executive summary and index of LCM_Shared, the central library of reusable modules (atoms).  
 Path: LCM_Shared/README.md  
 Authors: Rolf, Claude  
-Version: 10.8.4  
-Date: 2026-11-20
+Version: 10.8.5  
+Date: 2026-12-14
 
 Central library of reusable, specialized functional **PowerShell Modules ("Atoms")** for the workspace ecosystem.
 
@@ -35,7 +35,7 @@ Central library of reusable, specialized functional **PowerShell Modules ("Atoms
 - **Operating System**: Windows 10/11 x64
 - **PowerShell**: PowerShell 7 (`pwsh.exe` 7.0+) or Windows PowerShell 5.1
 - **Git**: Git for Windows
-- **Filesystem**: NTFS filesystem (directory junctions & hardlinks)
+- **Filesystem**: NTFS filesystem (directory symbolic links with relative targets & hardlinks)
 - **Privileges**: Administrator privileges required for low-level storage query APIs (`bcdedit`, `fltmc`, `fsutil`)
 
 ---
