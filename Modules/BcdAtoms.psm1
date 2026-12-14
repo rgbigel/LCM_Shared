@@ -1,7 +1,7 @@
 <# ============================================================================================
-    Path:       D:\Git_Repositories\LCM_Shared\Modules
+    Path:       LCM_Shared\Modules
     Module:     BcdAtoms.psm1
-    Version:    10.8.0
+    Version:    10.8.1
     Author:     Rolf
     Purpose:    Reusable BCD discovery, object parser, displayorder parser, and dual-format backup atoms.
 ============================================================================================ #>

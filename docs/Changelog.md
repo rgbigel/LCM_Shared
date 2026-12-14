@@ -4,7 +4,7 @@ Module: Changelog.md
 Purpose: Record of version changes, fixes, and enhancements for LCM_Shared.
 Path: docs/Changelog.md
 Authors: Rolf
-Version: 10.8.0
+Version: 10.8.1
 Changelog:
 - 2026-10-13: Bumped version to 10.0.0 and aligned LCM baseline.
 - 2026-10-13: Initial changelog created.
@@ -23,5 +23,5 @@ created: 2026-10-13
 ## [10.0.0] - 2026-10-13
 ### Added
 - Initial onboarding into Lifecycle Model (LCM) governance ecosystem.
-- Configured immutable core rule junctions and local override manifests.
+- Configured immutable core rule links and local override manifests.
 - Instantiated readiness validation suite.

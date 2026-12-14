@@ -4,7 +4,7 @@
 Define the authoritative inventory of all LCM_Shared interfaces and responsibilities. Track atoms, modules, interfaces, responsibilities, versioning, reuse relationships, override relationships, promotion history, and cross-repository dependencies.
 
 ## 2. Scope
-Applies to all LCM_Shared under D:/Git_Repositories/LCM_Shared.
+Applies to all LCM_Shared under LCM_Shared.
 Covers Discovery, Evaluation, Reporting, and Shared atoms.
 Defines interface contracts and responsibility boundaries for cross-repo reuse.
 

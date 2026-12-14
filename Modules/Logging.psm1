@@ -1,7 +1,7 @@
 <# ============================================================================================
-    Path:       D:\Git_Repositories\LCM_Shared\Modules
+    Path:       LCM_Shared\Modules
     Module:     Logging.psm1
-    Version:    10.8.0
+    Version:    10.8.1
     Author:     Rolf
     Purpose:    Provides reusable logging utilities, session log formatting, and transcript helpers.
 ============================================================================================ #>

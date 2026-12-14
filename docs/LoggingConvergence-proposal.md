@@ -4,7 +4,7 @@ proposal_id: SM-20260813-logging-convergence
 status: pending-review
 repository: LCM_Shared
 created: 20260813_194051
-scope: LCM_Shared; read-only observations under D:/Git_Repositories
+scope: LCM_Shared; read-only observations under Git_Repositories
 
 ## Summary
 
@@ -23,13 +23,13 @@ The scan found this copy has the newest `LastWriteTime` among discovered `Loggin
 
 ## Divergence Observed
 
-Read-only scan under `D:/Git_Repositories` found divergent copies:
+Read-only scan under `Git_Repositories` found divergent copies:
 
 | Repo or folder | Proper repo | Path | LastWriteTime | SHA256 | Recommendation |
 | --- | --- | --- | --- | --- | --- |
-| BackgroundModifier | yes | `D:/Git_Repositories/BackgroundModifier/Modules/Logging.psm1` | `20260719_164217` | `7D0A7DAB83C4D4D9247BE15309EB244B9856F66AD06E3D6F7683655421935AC1` | Create a repo-local migration proposal when scope allows. |
-| BackgroundModifier_AC | yes | `D:/Git_Repositories/BackgroundModifier_AC/Modules/Logging.psm1` | `20260719_164217` | `7D0A7DAB83C4D4D9247BE15309EB244B9856F66AD06E3D6F7683655421935AC1` | Create a repo-local migration proposal when scope allows. |
-| BootOpsHub | no | `D:/Git_Repositories/BootOpsHub/SolutionCode/Modules/Logging.psm1` | `20260719_164219` | `383AF2B6CE22AC3DD1582635665014F7AA9189577365E01F99AC8E670C55AA50` | Non-proper repo observation only. |
+| BackgroundModifier | yes | `BackgroundModifier/Modules/Logging.psm1` | `20260719_164217` | `7D0A7DAB83C4D4D9247BE15309EB244B9856F66AD06E3D6F7683655421935AC1` | Create a repo-local migration proposal when scope allows. |
+| BackgroundModifier_AC | yes | `BackgroundModifier_AC/Modules/Logging.psm1` | `20260719_164217` | `7D0A7DAB83C4D4D9247BE15309EB244B9856F66AD06E3D6F7683655421935AC1` | Create a repo-local migration proposal when scope allows. |
+| BootOpsHub | no | `BootOpsHub/SolutionCode/Modules/Logging.psm1` | `20260719_164219` | `383AF2B6CE22AC3DD1582635665014F7AA9189577365E01F99AC8E670C55AA50` | Non-proper repo observation only. |
 
 ## Proposal
 

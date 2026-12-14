@@ -1,7 +1,7 @@
 <# ============================================================================================
-  Path:       D:\Git_Repositories\LCM_Shared\Modules
+  Path:       LCM_Shared\Modules
   Module:     PrivatePaths.psm1
-  Version:    10.8.0
+  Version:    10.8.1
   Author:     Rolf Bercht, Copilot
 
   Purpose:
@@ -9,7 +9,7 @@
 ============================================================================================ #>
 
 $script:PrivatePaths = [ordered]@{
-    GitRepositoriesRoot    = "D:\Git_Repositories"
+    GitRepositoriesRoot    = "$([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..')))"
     BootOpsHubRoot         = "C:\BootOpsHub"
     CmdRoot                = "D:\OneDrive\cmd"
     TempRoot               = "C:\Temp"
