@@ -50,6 +50,8 @@ Date: 2026-10-13
 
 ## 3. Governance, Inspection & Tooling Requirements (`REQ-TOOL-*`) [Draft Concept]
 
+⚠ **REVIEW** Current behaviour, under review (CRP-473): `Show-Contracts.ps1`, `Show-Interfaces.ps1` and `Show-Modules.ps1` do not exist; `ShowAtoms` is `LCM_Inventory/tools/Show-Atoms.py`.
+
 > [!IMPORTANT]
 > **Tool Ownership & Versioning Boundary (Working Concept)**:
 > In this architectural draft, the inspection and visualization tools outlined below (`ShowContracts`, `ShowInterfaces`, `ShowModules`, `ShowAtoms`) are planned to reside physically within and be governed/versioned by **`LCM_Inventory`** (as part of its central system cataloging capabilities).
