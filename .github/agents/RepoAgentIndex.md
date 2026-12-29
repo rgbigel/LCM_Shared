@@ -10,8 +10,8 @@ Changelog:
 
 ---
 title: LCM_Shared Agent Index
-updated: 2026-10-13
-created: 2026-10-13
+updated: 2026-10-13 00:00:00
+created: 2026-10-13 00:00:00
 ---
 
 ## 1. Overview

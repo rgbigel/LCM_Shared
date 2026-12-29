@@ -11,8 +11,8 @@ Changelog:
 
 ---
 title: LCM_Shared Changelog
-updated: 2026-10-13
-created: 2026-10-13
+updated: 2026-10-13 00:00:00
+created: 2026-10-13 00:00:00
 ---
 
 ## [10.0.0] - 2026-10-13

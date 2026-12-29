@@ -38,7 +38,7 @@ Invoke-Pester -Path .\tests\SharedModules.Tests.ps1
 The requirements specification defines the supported atom contracts; this
 document intentionally records only the current file-level implementation.
 
-## Tools (BUG-403, 2026-12-12)
+## Tools (BUG-403, 2026-12-12 00:00:00)
 
 | Component | What it does |
 |:---|:---|

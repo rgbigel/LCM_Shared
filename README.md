@@ -5,7 +5,7 @@ Purpose: Executive summary and index of LCM_Shared, the central library of reusa
 Path: LCM_Shared/README.md  
 Authors: Rolf, Claude  
 Version: 10.8.5  
-Date: 2026-12-14
+Date: 2026-12-14 00:00:00
 
 Central library of reusable, specialized functional **PowerShell Modules ("Atoms")** for the workspace ecosystem.
 
