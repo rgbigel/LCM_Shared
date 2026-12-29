@@ -4,9 +4,9 @@ Module: docs/Architecture.md
 Purpose: Architectural design, satellite relationship with LCM_Inventory, and component layout for LCM_Shared.  
 Path: docs/Architecture.md  
 Authors: Rolf, LCM_Shared Architecture Team  
-Version: 10.8.0
+Version: 11.0.0
 Status: Working Draft (NOT Source of Truth - Architectural Concept)  
-Date: 2026-10-13 00:00:00
+Date: 2026-12-29 18:45:17
 
 ---
 

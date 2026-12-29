@@ -1,7 +1,7 @@
 <# ============================================================================================
     Path:       LCM_Shared\Modules
     Module:     Logging.psm1
-    Version:    10.8.1
+    Version:    11.0.0
     Author:     Rolf
     Purpose:    Provides reusable logging utilities, session log formatting, and transcript helpers.
 ============================================================================================ #>

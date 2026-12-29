@@ -1,7 +1,7 @@
 <# ============================================================================================
     Path:       LCM_Shared\Modules
   Module:     TranscriptTools.psm1
-    Version:    10.8.1
+    Version:    11.0.0
   Author:     Rolf Bercht
 
   Purpose:

@@ -4,7 +4,7 @@ Module: Standards.md
 Purpose: Code conventions, formatting rules, and development standards for LCM_Shared.
 Path: docs/Standards.md
 Authors: Rolf
-Version: 10.8.0
+Version: 11.0.0
 Changelog:
 - 2026-10-13: Initial standards scaffolding.
 

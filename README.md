@@ -4,8 +4,8 @@ Module: README.md
 Purpose: Executive summary and index of LCM_Shared, the central library of reusable modules (atoms).  
 Path: LCM_Shared/README.md  
 Authors: Rolf, Claude  
-Version: 10.8.5  
-Date: 2026-12-14 00:00:00
+Version: 11.0.0  
+Date: 2026-12-29 18:45:17
 
 Central library of reusable, specialized functional **PowerShell Modules ("Atoms")** for the workspace ecosystem.
 

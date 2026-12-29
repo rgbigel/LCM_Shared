@@ -2,9 +2,9 @@
 
 Module: docs/Requirements.md  
 Authors: Rolf, LCM_Shared Architecture Team  
-Version: 10.8.1
+Version: 11.0.0
 Status: Working Draft (NOT Source of Truth - Architectural Concept)  
-Date: 2026-12-29 14:28:22
+Date: 2026-12-29 18:45:17
 
 ---
 
