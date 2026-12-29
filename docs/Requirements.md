@@ -2,9 +2,9 @@
 
 Module: docs/Requirements.md  
 Authors: Rolf, LCM_Shared Architecture Team  
-Version: 10.8.0
+Version: 10.8.1
 Status: Working Draft (NOT Source of Truth - Architectural Concept)  
-Date: 2026-10-13 00:00:00
+Date: 2026-12-29 14:28:22
 
 ---
 
@@ -50,7 +50,7 @@ Date: 2026-10-13 00:00:00
 
 ## 3. Governance, Inspection & Tooling Requirements (`REQ-TOOL-*`) [Draft Concept]
 
-⚠ **REVIEW** Current behaviour, under review (CRP-473): `Show-Contracts.ps1`, `Show-Interfaces.ps1` and `Show-Modules.ps1` do not exist; `ShowAtoms` is `LCM_Inventory/tools/Show-Atoms.py`.
+Status (CRP-473): REQ-TOOL-001, -002 and -003 are dropped: `Show-Contracts.ps1`, `Show-Interfaces.ps1` and `Show-Modules.ps1` were not built. Their text is kept as the former concept and binds nothing. REQ-TOOL-004 is met by `LCM_Inventory/tools/Show-Atoms.py` for the atoms of the tool store; test coverage and Pester linkage remain a draft concept.
 
 > [!IMPORTANT]
 > **Tool Ownership & Versioning Boundary (Working Concept)**:
@@ -59,12 +59,12 @@ Date: 2026-10-13 00:00:00
 > * **`LCM_Shared` Versioning**: Governs the implementation code, `.psm1`/`.psd1` files, core classes, unit tests, and internal module documentation.
 > * **`LCM_Inventory` Versioning**: Governs the inspection tooling, HTML dashboards, schemas, and ecosystem registry. `LCM_Inventory` serves as the system of record that knows all parts of the implementation and tracks their individual versions.
 
-### A. Contract Verification Engine (`REQ-TOOL-001` / `ShowContracts`) - Core Priority
+### A. Contract Verification Engine (`REQ-TOOL-001` / `ShowContracts`) - dropped (CRP-473)
 * **`REQ-TOOL-001` (Authoritative Contract Verification & Visualization)**: `ShowContracts` (`Show-Contracts.ps1`, hosted in `LCM_Inventory`) `MUST` inspect and render all public contract specifications, schema invariants, parameter type assertions, and return-type expectations defined across LCM_Shared. It `MUST` audit consuming repositories for contract adherence, validate API boundary contracts, and detect contract drift or signature mismatches.
 
-### B. Interface & Module Inspection (`REQ-TOOL-002` / `ShowInterfaces`, `REQ-TOOL-003` / `ShowModules`)
+### B. Interface & Module Inspection (`REQ-TOOL-002` / `ShowInterfaces`, `REQ-TOOL-003` / `ShowModules`) - dropped (CRP-473)
 * **`REQ-TOOL-002` (Public Interface Discovery)**: `ShowInterfaces` (`Show-Interfaces.ps1`, hosted in `LCM_Inventory`) `MUST` enumerate all exported PowerShell functions, cmdlets, classes, and public API signatures with their input parameter sets, type bindings, and pipeline capabilities.
 * **`REQ-TOOL-003` (Module Structure & Dependency Visualization)**: `ShowModules` (`Show-Modules.ps1`, hosted in `LCM_Inventory`) `MUST` map module manifests (`.psd1`), root script files (`.psm1`), module dependencies, version parity, and load order hierarchies across the workspace.
 
 ### C. Granular Atom Catalog (`REQ-TOOL-004` / `ShowAtoms`)
-* **`REQ-TOOL-004` (Reusable Atom Inventory)**: `ShowAtoms` (`Show-Atoms.ps1`, hosted in `LCM_Inventory`) `MUST` catalogue all granular, pure atomic functions ("Atoms") with their test coverage, Pester unit test linkage, isolation status, and cross-subsystem consumption metrics.
+* **`REQ-TOOL-004` (Reusable Atom Inventory)**: `ShowAtoms` (`Show-Atoms.py`, hosted in `LCM_Inventory`) `MUST` catalogue all granular, pure atomic functions ("Atoms") with their test coverage, Pester unit test linkage, isolation status, and cross-subsystem consumption metrics.
