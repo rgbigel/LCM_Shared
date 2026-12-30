@@ -66,3 +66,14 @@ if (-not $elevation.Continue) { exit $elevation.ExitCode }
 | no daemon, or script not listed, operator at the screen | UAC prompt, new window that waits for Enter |
 | otherwise | stop, nothing run |
 
+## Logging (CRP-485, 2026-12-30 09:09:41)
+
+`Modules/Logging.psm1`, tests `tests/Logging.Tests.ps1`.
+
+| Function | Contract |
+|:---|:---|
+| `Initialize-LogContext` | context of one run; log root `<TempRoot>\<repository>\<prefix>\Logs` (`C:\Temp`), modes File and Transcript |
+| `Write-LogHeader`, `Write-TraceLog`, `Write-LogFinalStatus`, `Close-LogContext` | header, trace line, `[SUMMARY]` footer, end of the run |
+| `Write-LogMessage` | `-Context` or `-LogFile`; levels `INFO WARN ERROR DEBUG ACTION SUMMARY` (`TRACE`, `OK`, `FINAL` accepted and written as `DEBUG`, `ACTION`, `SUMMARY`) |
+| `Write-Log` | one line with timestamp into a named file |
+| `Format-SessionLogFileName` | name of a session log |

@@ -73,3 +73,6 @@ Status (CRP-473): REQ-TOOL-001, -002 and -003 are dropped: `Show-Contracts.ps1`,
 
 An installer that needs administrator rights MUST obtain them through the shared function; it MUST NOT hang on a prompt without an operator and MUST run nothing when elevation is refused.
 
+## Logging (CRP-485, 2026-12-30 09:09:41)
+
+Tools under LCM log through the shared module. Log files MUST NOT be written into the user profile; the default root is the temporary folder of PrivatePaths.

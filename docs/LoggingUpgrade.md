@@ -100,3 +100,5 @@ catch {
 - Replace local final block with `Write-LogFinalStatus`
 - Add `Close-LogContext` on all terminal paths
 - Keep any legacy `Write-Log` use only where context migration is deferred
+
+Status (2026-12-30 09:09:41, CRP-485): the interface above is exported again; the default log root is below `C:\Temp`, no longer `%TEMP%`.
