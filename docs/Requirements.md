@@ -4,7 +4,7 @@ Module: docs/Requirements.md
 Authors: Rolf, LCM_Shared Architecture Team  
 Version: 11.0.0
 Status: Working Draft (NOT Source of Truth - Architectural Concept)  
-Date: 2026-12-29 18:45:17
+Date: 2026-12-30 20:01:46
 
 ---
 
@@ -20,9 +20,23 @@ Date: 2026-12-29 18:45:17
 ## 2. Functional Requirements
 
 ### A. Logging Atoms (`REQ-LOG-*`)
-* **`REQ-LOG-001` (Session Log Formatting)**: The module `MUST` format standard session log paths using the convention `yyyyMMdd HHmm <Label> <ComputerName>.log`.
-* **`REQ-LOG-002` (Context-Based Logging)**: The module `MUST` provide `Initialize-LogContext`, `Write-LogMessage`, and `Write-Log` supporting file, transcript, and console output channels.
-* **`REQ-LOG-003` (Non-Blocking & Graceful Logging)**: If a log path is unwriteable or disabled, logging operations `MUST` fail silently without interrupting core execution.
+
+Status (CRP-487, 2026-12-30 20:01:46): these logging requirements are binding, unlike the draft parts of this document. They are the
+contract of `Modules/Logging.psm1`.
+
+* **`REQ-LOG-001` (Log file names)**: `Format-SessionLogFileName` `MUST` return `yyyyMMdd HHmm <Label> <ComputerName>.log`.
+  A log context `MUST` name its file `<prefix>-yyyyMMdd_HHmmss_fff.log` below `<TempRoot>\<repository>\<prefix>\Logs`,
+  unless the caller gives a log root.
+* **`REQ-LOG-002` (Channels)**: the module `MUST` provide `Initialize-LogContext`, `Write-LogMessage` (with a context or a
+  log file) and `Write-Log`, for file, transcript and console output.
+* **`REQ-LOG-003` (Logging never stops the run)**: if a log file or its folder cannot be written or created, logging `MUST NOT`
+  end or interrupt the caller. A context then reports that logging is off.
+* **`REQ-LOG-004` (Levels)**: the written levels are `INFO`, `WARN`, `ERROR`, `DEBUG`, `ACTION`, `SUMMARY` and `PASS`;
+  `TRACE`, `OK` and `FINAL` `MUST` be accepted and written as `DEBUG`, `ACTION`, `SUMMARY`. (`PASS` is kept for the tools that
+  logged it; RULE-PS-009 does not list it.)
+* **`REQ-LOG-005` (Line format)**: a line in a log file is `[yyyy-MM-dd HH:mm:ss.fff] [LEVEL] message`.
+* **`REQ-LOG-006` (Console styles)**: with a log file, `-HostStyle` `MUST` print exactly as listed in
+  `docs/Implementation.md` (Logging); the default `None` prints nothing. The file line does not depend on the style.
 
 ---
 

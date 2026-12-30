@@ -6,7 +6,7 @@ Path: LCM_Shared\docs\Implementation.md
 Authors: Rolf, LCM_AI Engine  
 Version: 11.0.0
 Status: Reference  
-Date: 2026-12-29 18:45:17  
+Date: 2026-12-30 20:01:46  
 
 ---
 
@@ -74,10 +74,30 @@ if (-not $elevation.Continue) { exit $elevation.ExitCode }
 |:---|:---|
 | `Initialize-LogContext` | context of one run; log root `<TempRoot>\<repository>\<prefix>\Logs` (`C:\Temp`), modes File and Transcript |
 | `Write-LogHeader`, `Write-TraceLog`, `Write-LogFinalStatus`, `Close-LogContext` | header, trace line, `[SUMMARY]` footer, end of the run |
-| `Write-LogMessage` | `-Context` or `-LogFile`; levels `INFO WARN ERROR DEBUG ACTION SUMMARY` (`TRACE`, `OK`, `FINAL` accepted and written as `DEBUG`, `ACTION`, `SUMMARY`) |
+| `Write-LogMessage` | `-Context` or `-LogFile`; levels `INFO WARN ERROR DEBUG ACTION SUMMARY PASS` (`TRACE`, `OK`, `FINAL` accepted and written as `DEBUG`, `ACTION`, `SUMMARY`) |
 | `Write-Log` | one line with timestamp into a named file |
 | `Format-SessionLogFileName` | name of a session log |
 
 ## Tool installation (CRP-493, 2026-12-30 12:28:32)
 
 `Modules/Install.psm1`, tests `tests/Install.Tests.ps1`: `Install-LcmTool -ToolName -SourceRoot -Include -Entry [-Elevated] [-Standalone] [-TargetRoot]` returns Mode, Command, PathFolder, PathScope, InPath; `Test-LcmSandbox -Root` (marker `sandbox-state.json`; result column `Sandbox`), `Test-LcmPathEntry`, `Add-LcmPathEntry -Folder -Scope Machine|User`.
+
+## Logging: console styles (CRP-487, 2026-12-30 20:01:46)
+
+Contract of `Write-LogMessage -LogFile <file> -Message <text> [-Level <level>] [-HostStyle <style>] [-ShowDetails]
+[-ErrorLine] [-Color <colour>]`; requirements `REQ-LOG-001..006`. The styles apply to the log file form only, not to
+`-Context`. An empty `-LogFile` writes no file and prints as usual.
+
+Colours: ERROR red, WARN yellow, ACTION green, PASS green, SUMMARY cyan, otherwise gray.
+
+| Style | Console output |
+|:---|:---|
+| `None` (default) | nothing |
+| `Line` | the whole line in the level colour; DEBUG prints nothing |
+| `Echo` | the whole line, uncoloured |
+| `Message` | the message in the level colour, or in `-Color` |
+| `Plain` | the message; only ERROR and WARN coloured |
+| `Report` | WARN as warning; ERROR as error record under the caller's error preference, or a red `  [ERROR] ` line with `-ErrorLine`; DEBUG `  [DEBUG] ` only with `-ShowDetails`; ACTION `  -> `; SUMMARY cyan; else plain |
+| `Marks` | ERROR `  [!] `, WARN `  [*] `, ACTION `  -> `, SUMMARY `  [SUMMARY] `, DEBUG `  [d] ` only with `-ShowDetails`; else plain |
+
+`Initialize-LogContext` returns `LogEnabled = $false` and warns when its log folder or file cannot be created.

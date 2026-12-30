@@ -6,6 +6,7 @@
     Purpose:    Provides reusable logging utilities, session log formatting, and transcript helpers.
     Implementation Choices (CRP-485): the context functions of 2026-07 are back; Write-LogMessage takes a log context
                 or a log file; the older levels TRACE, OK and FINAL are written as DEBUG, ACTION and SUMMARY
+                PASS is kept as a level, and -HostStyle prints a coloured line (CRP-487).
                 (RULE-PS-009); log files go below the TempRoot of PrivatePaths, never into the user profile.
 ============================================================================================ #>
 
@@ -61,10 +62,20 @@ function Write-LogMessage {
         [string]$Message,
         [Parameter(ParameterSetName = 'File')]
         [string]$LogFile,
-        [ValidateSet('INFO', 'WARN', 'ERROR', 'DEBUG', 'ACTION', 'SUMMARY', 'TRACE', 'OK', 'FINAL')]
+        [ValidateSet('INFO', 'WARN', 'ERROR', 'DEBUG', 'ACTION', 'SUMMARY', 'TRACE', 'OK', 'FINAL', 'PASS')]
         [string]$Level = 'INFO',
         [Parameter(ParameterSetName = 'File')]
         [switch]$ToHost,
+        # CRP-487: coloured console output of the whole log line, or of the message only
+        [Parameter(ParameterSetName = 'File')]
+        [ValidateSet('None', 'Line', 'Message', 'Plain', 'Echo', 'Report', 'Marks')]
+        [string]$HostStyle = 'None',
+        [Parameter(ParameterSetName = 'File')]
+        [switch]$ShowDetails,
+        [Parameter(ParameterSetName = 'File')]
+        [switch]$ErrorLine,
+        [Parameter(ParameterSetName = 'File')]
+        [ConsoleColor]$Color,
         [Parameter(ParameterSetName = 'Context')]
         [bool]$EmitToHost = $true
     )
@@ -84,6 +95,45 @@ function Write-LogMessage {
 
     if ($LogFile) {
         Write-Log -Message "[$written] $Message" -LogFile $LogFile
+    }
+    $colors = @{ ERROR = 'Red'; WARN = 'Yellow'; ACTION = 'Green'; PASS = 'Green'; SUMMARY = 'Cyan' }
+    $line = '[{0:yyyy-MM-dd HH:mm:ss.fff}] [{1}] {2}' -f (Get-Date), $written, $Message
+    switch ($HostStyle) {
+        'Line' { if ($written -ne 'DEBUG') { Write-Host $line -ForegroundColor $(if ($colors.ContainsKey($written)) { $colors[$written] } else { 'Gray' }) } }
+        'Echo' { Write-Host $line }
+        'Message' {
+            $tint = if ($PSBoundParameters.ContainsKey('Color')) { $Color } elseif ($colors.ContainsKey($written)) { $colors[$written] } else { 'Gray' }
+            Write-Host $Message -ForegroundColor $tint
+        }
+        'Plain' {
+            if ($written -in 'ERROR', 'WARN') { Write-Host $Message -ForegroundColor $colors[$written] } else { Write-Host $Message }
+        }
+        'Report' {
+            switch ($written) {
+                'WARN' { Write-Warning $Message }
+                'ERROR' {
+                    if ($ErrorLine) { Write-Host "  [ERROR] $Message" -ForegroundColor Red }
+                    else {
+                        # the caller's preference decides whether the error ends the run
+                        Write-Error $Message -ErrorAction $PSCmdlet.SessionState.PSVariable.GetValue('ErrorActionPreference')
+                    }
+                }
+                'DEBUG' { if ($ShowDetails) { Write-Host "  [DEBUG] $Message" -ForegroundColor DarkGray } }
+                'ACTION' { Write-Host "  -> $Message" -ForegroundColor Green }
+                'SUMMARY' { Write-Host $Message -ForegroundColor Cyan }
+                default { Write-Host $Message }
+            }
+        }
+        'Marks' {
+            switch ($written) {
+                'ERROR' { Write-Host "  [!] $Message" -ForegroundColor Red }
+                'WARN' { Write-Host "  [*] $Message" -ForegroundColor Yellow }
+                'ACTION' { Write-Host "  -> $Message" -ForegroundColor Cyan }
+                'SUMMARY' { Write-Host "  [SUMMARY] $Message" -ForegroundColor Green }
+                'DEBUG' { if ($ShowDetails) { Write-Host "  [d] $Message" -ForegroundColor DarkGray } }
+                default { Write-Host $Message }
+            }
+        }
     }
     if ($ToHost) {
         switch ($written) {
@@ -196,24 +246,31 @@ function Initialize-LogContext {
 
     $logPath = ""
     $transcriptStarted = $false
-    if ($EnableLogging) {
-        if (-not (Test-Path -LiteralPath $effectiveRoot)) {
-            New-Item -ItemType Directory -Path $effectiveRoot -Force | Out-Null
-        }
+    # REQ-LOG-003: a log that cannot be created switches logging off instead of ending the caller
+    try {
+        if ($EnableLogging) {
+            if (-not (Test-Path -LiteralPath $effectiveRoot)) {
+                New-Item -ItemType Directory -Path $effectiveRoot -Force | Out-Null
+            }
 
-        $logPath = Join-Path $effectiveRoot "$effectivePrefix-$((Get-Date).ToString('yyyyMMdd_HHmmss_fff')).log"
-        if ($Mode -eq "File") {
-            New-Item -ItemType File -Path $logPath -Force | Out-Null
-        }
-        else {
-            if (Get-Command -Name Start-TraceTranscript -ErrorAction SilentlyContinue) {
-                Start-TraceTranscript -Path $logPath
+            $logPath = Join-Path $effectiveRoot "$effectivePrefix-$((Get-Date).ToString('yyyyMMdd_HHmmss_fff')).log"
+            if ($Mode -eq "File") {
+                New-Item -ItemType File -Path $logPath -Force | Out-Null
             }
             else {
-                Start-Transcript -LiteralPath $logPath -Force | Out-Null
+                if (Get-Command -Name Start-TraceTranscript -ErrorAction SilentlyContinue) {
+                    Start-TraceTranscript -Path $logPath
+                }
+                else {
+                    Start-Transcript -LiteralPath $logPath -Force | Out-Null
+                }
+                $transcriptStarted = $true
             }
-            $transcriptStarted = $true
         }
+    } catch {
+        Write-Warning "Logging is off: $($_.Exception.Message)"
+        $EnableLogging = $false
+        $logPath = ""
     }
 
     return [pscustomobject]@{
