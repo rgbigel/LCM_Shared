@@ -44,3 +44,25 @@ document intentionally records only the current file-level implementation.
 |:---|:---|
 | `tools/Invoke-ElevatedTest.ps1` | Runs Pester suites with automatic Administrator elevation handoff (in-process when elevated, else an elevated worker) and writes structured JSON evidence (`out/test_results.json`, RULE-ELEV-004). |
 | `tools/QualityGates/RepoQualityGates.psm1` | Repository-local quality gate assertions used by `Test-RepoReadiness.ps1` (template with `{{REPO_NAME}}` for new repositories), including `Assert-RepoElevationConsistency` (RULE-ELEV-003). |
+
+## Elevation (CRP-486, 2026-12-30 09:02:01)
+
+`Modules/Elevation.psm1`, tests `tests/Elevation.Tests.ps1`.
+
+Contract: `Invoke-LcmElevatedInstaller -ScriptPath <path> [-BoundParameters <dictionary>] [-LogFile <path>] [-NoElevation]
+[-TimeoutSeconds <n>]` returns `Continue`, `Route` (`Continue`, `Daemon`, `Prompt`, `Stop`) and `ExitCode`. The installer
+declares `[switch]$NoElevation` and ends with the exit code when `Continue` is false:
+
+```powershell
+$elevation = Invoke-LcmElevatedInstaller -ScriptPath $PSCommandPath -BoundParameters $PSBoundParameters -NoElevation:$NoElevation
+if (-not $elevation.Continue) { exit $elevation.ExitCode }
+```
+
+| Situation | Route |
+|:---|:---|
+| already administrator | continue |
+| `-NoElevation` | stop, nothing run |
+| daemon answers and lists the script | daemon, output returned |
+| no daemon, or script not listed, operator at the screen | UAC prompt, new window that waits for Enter |
+| otherwise | stop, nothing run |
+

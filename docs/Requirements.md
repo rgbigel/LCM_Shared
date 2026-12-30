@@ -68,3 +68,8 @@ Status (CRP-473): REQ-TOOL-001, -002 and -003 are dropped: `Show-Contracts.ps1`,
 
 ### C. Granular Atom Catalog (`REQ-TOOL-004` / `ShowAtoms`)
 * **`REQ-TOOL-004` (Reusable Atom Inventory)**: `ShowAtoms` (`Show-Atoms.py`, hosted in `LCM_Inventory`) `MUST` catalogue all granular, pure atomic functions ("Atoms") with their test coverage, Pester unit test linkage, isolation status, and cross-subsystem consumption metrics.
+
+## Installer elevation (CRP-486, 2026-12-30 09:02:01)
+
+An installer that needs administrator rights MUST obtain them through the shared function; it MUST NOT hang on a prompt without an operator and MUST run nothing when elevation is refused.
+
