@@ -64,3 +64,7 @@ graph LR
 * **`Modules/` & `Source/`**: Pure PowerShell module definitions and atom implementations.
 * **`tests/`**: Unit test suites executing mockable Pester tests without host side-effects or system reboots (`REQ-QA-001`).
 * **`docs/`**: Tripartite specifications (`Architecture.md`, `Requirements.md`, `Implementation.md`).
+
+## Tool installation (CRP-493, 2026-12-30 12:28:32)
+
+Tools are installed through `Modules/Install.psm1`: where LCM is present its trampoline is the installed command and nothing is copied; elsewhere a standalone package below `<OneDrive>\DoT` keeps the relative layout of the repositories.

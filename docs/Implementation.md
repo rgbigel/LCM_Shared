@@ -77,3 +77,7 @@ if (-not $elevation.Continue) { exit $elevation.ExitCode }
 | `Write-LogMessage` | `-Context` or `-LogFile`; levels `INFO WARN ERROR DEBUG ACTION SUMMARY` (`TRACE`, `OK`, `FINAL` accepted and written as `DEBUG`, `ACTION`, `SUMMARY`) |
 | `Write-Log` | one line with timestamp into a named file |
 | `Format-SessionLogFileName` | name of a session log |
+
+## Tool installation (CRP-493, 2026-12-30 12:28:32)
+
+`Modules/Install.psm1`, tests `tests/Install.Tests.ps1`: `Install-LcmTool -ToolName -SourceRoot -Include -Entry [-Elevated] [-Standalone] [-TargetRoot]` returns Mode, Command, PathFolder, PathScope, InPath; `Test-LcmSandbox -Root` (marker `sandbox-state.json`; result column `Sandbox`), `Test-LcmPathEntry`, `Add-LcmPathEntry -Folder -Scope Machine|User`.

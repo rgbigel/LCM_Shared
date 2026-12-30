@@ -76,3 +76,9 @@ An installer that needs administrator rights MUST obtain them through the shared
 ## Logging (CRP-485, 2026-12-30 09:09:41)
 
 Tools under LCM log through the shared module. Log files MUST NOT be written into the user profile; the default root is the temporary folder of PrivatePaths.
+
+## Tool installation (CRP-493, 2026-12-30 12:28:32)
+
+- **REQ-INST-001**: with LCM present an installer MUST NOT copy a tool; it checks the trampoline and the machine path.
+- **REQ-INST-002**: without LCM the package MUST hold every file the tool needs and MUST NOT depend on `LCM_Inventory` or its daemon.
+- **REQ-INST-003**: in an LCM sandbox an installer MUST NOT change a path variable and MUST NOT write outside the sandbox tree.
